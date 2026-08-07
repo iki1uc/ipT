@@ -2,30 +2,59 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>4u – Response Layer</title>
+<title>ipT · CORE</title>
 
 <style>
-body{background:#000;color:#0f0;font-family:monospace;padding:20px;}
-pre{background:#111;padding:20px;border:1px solid #333;}
-button{background:#111;color:#0f0;border:1px solid #333;padding:8px 16px;}
+body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:40px; }
+h1 { color:#0ff; margin-bottom:20px; }
+.module {
+    background:#111;
+    padding:20px;
+    margin:25px 0;
+    border-left:4px solid #0ff;
+}
+pre { white-space:pre; font-size:15px; line-height:17px; }
+a { color:#0ff; text-decoration:none; }
+a:hover { color:#fff; }
 </style>
 </head>
 
 <body>
 
-<h1>4u – Response Layer</h1>
+<h1>ipT · CORE</h1>
 
-<button onclick="show()">RESPO</button>
+<div class="module">
+<pre>
+MODUL: ipT
+SYSTEM: iki1uc
+LAYER: 4u Response
+STATUS: ROOT
+ENGINE: ULTRA3.0 aktiv
 
-<pre id="out">Bereit...</pre>
+ipT ist ein aktiver Knoten im iki1uc‑Netzwerk.
+Er verarbeitet Interface‑Signale, Response‑Zustände
+und CORE‑Rückführungen.
+</pre>
+</div>
 
-<script type="module">
-import { respo } from "./respo.js";
+<div class="module">
+<h2>NAVIGATION</h2>
+<a href="ID.html">Modul‑Identität öffnen</a><br>
+<a href="README.md">Dokumentation anzeigen</a><br>
+<a href="404.html">Fehlerrouter testen</a>
+</div>
 
-function show(){
-  out.textContent = JSON.stringify(respo, null, 2);
-}
-</script>
+<div class="module">
+<pre>
+RESPONSE‑LAYER:
+OK · NOK · FLOW · BREAK · ECHO · VOID · ROOT
+
+PX‑TRIO verbunden
+SYS‑x stabil
+ROOM‑Engine neutral
+TECH‑Engine neutral
+</pre>
+</div>
 
 </body>
 </html>
