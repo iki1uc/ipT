@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>ipT · ALLXALL CORE</title>
+<title>ipT · ALLXALL CORE · TMP⁴</title>
 
 <style>
 body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:40px; }
@@ -13,68 +13,72 @@ h1 { color:#0ff; margin-bottom:20px; }
     margin:25px 0;
     border-left:4px solid #0ff;
 }
+pre { white-space:pre; font-size:15px; line-height:17px; }
+button {
+    background:#111; color:#0f0; border:1px solid #0ff;
+    padding:8px 16px; margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ipT · ALLXALL CORE · TMP⁴</h1>
+
+<button onclick="run()">RUN ipT</button>
+
 <div class="module">
-<pre>
-MODUL: ipT
-SYSTEM: iki1uc
-LAYER: 4u Response
-STATUS: ROOT
-ENGINE: ULTRA3.0 aktiv
-
-LAGE: LAGE.TMP⁴
-
-TMP.lage: neutral (x,y,z)
-TMP.respo: ghost-respo
-TMP.home: iki-root
-TMP.ort: continuum-anchor
-
-CONTINIUM: aktiv
-UNLINEAR: true
-<div class="module">
-<pre>
-MODUL: ipT
-SYSTEM: iki1uc
-LAYER: 4u Response
-STATUS: ROOT
-ENGINE: ULTRA3.0 aktiv
-
-LAGE: LAGE.TMP⁴
-EVOCHAIN: UPD → UPG → EVO → REV → GEN
-
-TMP.lage: neutral (x,y,z)
-TMP.respo: ghost-respo
-TMP.home: iki-root
-TMP.ort: continuum-anchor
-
-CONTINIUM: aktiv
-UNLINEAR: true
-
-ipT verarbeitet:
-• Interface-Signale
-• Response-Zustände
-• TMP-Lagen (4-fach)
-• ALLXALL-Operatoren
-• EVOCHAIN-Stufen
-• CORE-Rückführungen
-</pre>
+<pre id="iptOut">Bereit...</pre>
 </div>
 
-ipT verarbeitet:
-• Interface-Signale
-• Response-Zustände
-• TMP-Lagen (4-fach)
-• ALLXALL-Operatoren
-• CORE-Rückführungen
-</pre>
+<div class="module">
+<h2>Datei‑Status</h2>
+<pre id="fileOut">Lade Dateien…</pre>
 </div>
 
 <script type="module">
 import { ipT } from "./ipT.js";
 
+// ------------------------------------------------------
+// Loader für alle Dateien im Repo
+// ------------------------------------------------------
+async function loadFile(path){
+    try {
+        const res = await fetch(path);
+        return await res.text();
+    } catch(e){
+        return `FEHLT: ${path}`;
+    }
+}
+
+async function loadAll(){
+    const files = {
+        "ID.html": await loadFile("ID.html"),
+        "LAGE.TMP": await loadFile("LAGE.TMP"),
+        "LAGE.ort": await loadFile("LAGE.ort"),
+        "LAGE.xALL.js": await loadFile("LAGE.xALL.js"),
+        "system-check.item": await loadFile("system-check.item"),
+        "stufe-bedeutung-5.csv": await loadFile("stufe-bedeutung-5.csv"),
+        "README.md": await loadFile("README.md")
+    };
+
+    document.getElementById("fileOut").textContent =
+        JSON.stringify(files, null, 2);
+}
+
+// ------------------------------------------------------
+// ipT‑RUN
+// ------------------------------------------------------
 function run(){
     const sys = ipT(12, 7);
-    out.textContent = JSON.stringify(sys, null, 2);
+    document.getElementById("iptOut").textContent =
+        JSON.stringify(sys, null, 2);
 }
+
+// ------------------------------------------------------
+// Start
+// ------------------------------------------------------
+loadAll();
 </script>
 
 </body>
