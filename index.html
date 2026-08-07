@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>ipT · CORE</title>
+<title>ipT · ALLXALL CORE</title>
 
 <style>
 body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:40px; }
@@ -14,47 +14,28 @@ h1 { color:#0ff; margin-bottom:20px; }
     border-left:4px solid #0ff;
 }
 pre { white-space:pre; font-size:15px; line-height:17px; }
-a { color:#0ff; text-decoration:none; }
-a:hover { color:#fff; }
+button { background:#111; color:#0f0; border:1px solid #0ff; padding:8px 16px; }
 </style>
 </head>
 
 <body>
 
-<h1>ipT · CORE</h1>
+<h1>ipT · ALLXALL CORE</h1>
+
+<button onclick="run()">RUN ipT</button>
 
 <div class="module">
-<pre>
-MODUL: ipT
-SYSTEM: iki1uc
-LAYER: 4u Response
-STATUS: ROOT
-ENGINE: ULTRA3.0 aktiv
-
-ipT ist ein aktiver Knoten im iki1uc‑Netzwerk.
-Er verarbeitet Interface‑Signale, Response‑Zustände
-und CORE‑Rückführungen.
-</pre>
+<pre id="out">Bereit...</pre>
 </div>
 
-<div class="module">
-<h2>NAVIGATION</h2>
-<a href="ID.html">Modul‑Identität öffnen</a><br>
-<a href="README.md">Dokumentation anzeigen</a><br>
-<a href="404.html">Fehlerrouter testen</a>
-</div>
+<script type="module">
+import { ipT } from "./ipT.js";
 
-<div class="module">
-<pre>
-RESPONSE‑LAYER:
-OK · NOK · FLOW · BREAK · ECHO · VOID · ROOT
-
-PX‑TRIO verbunden
-SYS‑x stabil
-ROOM‑Engine neutral
-TECH‑Engine neutral
-</pre>
-</div>
+function run(){
+    const sys = ipT(12, 7);
+    out.textContent = JSON.stringify(sys, null, 2);
+}
+</script>
 
 </body>
 </html>
